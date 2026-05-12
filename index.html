@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Premium Rasoi Bhandar - Your intelligent grocery list manager">
+    
+    <title>Rasoi Bhandar</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Rasoi Bhandar">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        
+        <header class="app-header glass-effect">
+            <h1 class="app-title">Rasoi Bhandar<span class="dot">.</span></h1>
+        </header>
+
+        <main class="main-content">
+            
+            <section id="tab-builder" class="tab-content active">
+                <div class="tab-header">
+                    <div>
+                        <h2>Current List</h2>
+                        <p class="subtitle">Select your monthly groceries</p>
+                    </div>
+                    <button id="clearSelections" class="btn-text" title="Clear List">Clear All</button>
+                </div>
+                
+                <div class="list-builder-filter glass-effect">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="builderSearchInput" class="modern-input" placeholder="Search items...">
+                    </div>
+                    
+                    <select id="builderFilterCategory" class="modern-select">
+                        <option value="all">All Categories</option>
+                        <option value="Grains">Grains & Cereals</option>
+                        <option value="Pulses">Pulses (Daals)</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Spices-Whole">Spices – Whole</option>
+                        <option value="Spices-Powder">Spices – Powdered</option>
+                        <option value="Oils & Fats">Oils & Fats</option>
+                        <option value="Dairy">Dairy</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Snacks">Snacks & Ready-to-Eat</option>
+                        <option value="Cleaning-Clothes">Cleaning – Clothes</option>
+                        <option value="Cleaning-Kitchen">Cleaning – Kitchen</option>
+                        <option value="Cleaning-Home">Cleaning – Home</option>
+                        <option value="Household">Household Essentials</option>
+                        <option value="Personal Care">Personal Care</option>
+                        <option value="Oral Care">Oral Care</option>
+                        <option value="Hygiene">Hygiene & Grooming</option>
+                        <option value="Puja">Puja Items</option>
+                    </select>
+                </div>
+                
+                <div class="items-container" id="itemsContainer">
+                    </div>
+
+                <div class="builder-footer glass-effect">
+                    <div class="selected-count">
+                        <span id="selectedCount">0</span>
+                        <label>Selected</label>
+                    </div>
+                    <button id="proceedToFinalize" class="btn-primary elevate-hover">
+                        Review List <span>→</span>
+                    </button>
+                </div>
+            </section>
+
+            <section id="tab-settings" class="tab-content">
+                <div class="tab-header">
+                    <div>
+                        <h2>Database</h2>
+                        <p class="subtitle">Manage master inventory</p>
+                    </div>
+                    <div class="settings-actions">
+                        <button id="exportMaster" class="btn-secondary icon-only" title="Export JSON">📤</button>
+                        <button id="importMaster" class="btn-secondary icon-only" title="Import JSON">📥</button>
+                    </div>
+                </div>
+
+                <div class="add-item-section">
+                    <div class="premium-card">
+                        <h3>Add Custom Item</h3>
+                        <form id="addItemForm" class="add-item-form">
+                            <input type="text" id="newItemName" class="modern-input" placeholder="Item name (e.g., Pink Salt)" required>
+                            <select id="newItemCategory" class="modern-select" required>
+                                <option value="">Select Category</option>
+                                <option value="Grains">Grains & Cereals</option>
+                                <option value="Pulses">Pulses (Daals)</option>
+                                <option value="Vegetables">Vegetables</option>
+                                <option value="Fruits">Fruits</option>
+                                <option value="Spices-Whole">Spices – Whole</option>
+                                <option value="Spices-Powder">Spices – Powdered</option>
+                                <option value="Oils & Fats">Oils & Fats</option>
+                                <option value="Dairy">Dairy</option>
+                                <option value="Beverages">Beverages</option>
+                                <option value="Snacks">Snacks & Ready-to-Eat</option>
+                                <option value="Household">Household Essentials</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <button type="submit" class="btn-primary">Add to Database</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="master-list-section">
+                    <div class="master-list-filter">
+                        <select id="filterCategory" class="modern-select">
+                            <option value="all">View All Categories</option>
+                            <option value="Grains">Grains & Cereals</option>
+                            <option value="Vegetables">Vegetables</option>
+                        </select>
+                    </div>
+                    <div id="masterListContainer" class="master-list-container">
+                        </div>
+                </div>
+            </section>
+
+            <section id="tab-finalize" class="tab-content">
+                <div class="tab-header">
+                    <div>
+                        <h2>Final Review</h2>
+                        <p class="subtitle">Ready for export</p>
+                    </div>
+                </div>
+
+                <div class="export-actions">
+                    <button id="generatePDF" class="btn-action elevate-hover">
+                        <span class="action-icon">📄</span>
+                        <span class="action-text">Save PDF</span>
+                    </button>
+                    <button id="exportCSV" class="btn-action elevate-hover">
+                        <span class="action-icon">📊</span>
+                        <span class="action-text">Save CSV</span>
+                    </button>
+                    <button id="saveToHistory" class="btn-action success-action elevate-hover">
+                        <span class="action-icon">💾</span>
+                        <span class="action-text">Store List</span>
+                    </button>
+                </div>
+
+                <div class="review-section">
+                    <div id="reviewContainer" class="review-container">
+                        </div>
+                </div>
+
+                <div class="history-section">
+                    <div class="tab-header" style="padding:0; margin-bottom:16px;">
+                        <h3>History</h3>
+                        <button id="clearHistory" class="btn-text danger-text">Clear</button>
+                    </div>
+                    <div id="historyContainer" class="history-container">
+                        </div>
+                </div>
+            </section>
+
+        </main>
+
+        <div class="floating-dock-wrapper">
+            <nav class="bottom-nav glass-effect">
+                <button class="nav-btn active" data-tab="builder">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-label">Build</span>
+                </button>
+                <button class="nav-btn" data-tab="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Database</span>
+                </button>
+                <button class="nav-btn" data-tab="finalize">
+                    <span class="nav-icon">✅</span>
+                    <span class="nav-label">Export</span>
+                </button>
+            </nav>
+        </div>
+
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content premium-card">
+            <div class="modal-header">
+                <h3>Edit Item</h3>
+                <button class="modal-close" id="closeEditModal">&times;</button>
+            </div>
+            <form id="editItemForm" class="edit-item-form">
+                <input type="hidden" id="editItemId">
+                <input type="text" id="editItemName" class="modern-input" required>
+                <select id="editItemCategory" class="modern-select" required>
+                    <option value="Grains">Grains & Cereals</option>
+                    <option value="Vegetables">Vegetables</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelEdit">Cancel</button>
+                    <button type="submit" class="btn-primary">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+    <div id="toast" class="toast"></div>
+
+    <script src="storage.js"></script>
+    <script src="pdf-generator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
